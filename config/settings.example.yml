@@ -1,0 +1,37 @@
+# Clash Config Sync Service - 配置模板
+# 使用前请复制为 settings.yml 并修改：
+#   cp config/settings.example.yml config/settings.yml
+
+# ============================================================
+# 服务器设置
+# ============================================================
+HOST: "0.0.0.0"
+PORT: 22122
+DEBUG: false
+
+# ============================================================
+# 机器角色说明（二选一）：
+#
+# 机器B - 源机器（有原始配置文件）
+#   - 设置 CLASH_CONFIG_PATH 为本地配置文件路径
+#   - 设置 REMOTE_TARGETS 为需要同步的目标机器列表
+#   - 启动时添加 --sync 参数自动推送
+#
+# 机器A - 目标机器（接收配置文件）
+#   - 设置 LOCAL_CONFIG_PATH 为接收后保存的路径
+#   - 留空 CLASH_CONFIG_PATH 和 REMOTE_TARGETS
+#   - 启动后监听 /receive_config 接口接收配置
+# ============================================================
+
+# 源 clash 配置文件路径（机器B使用）
+CLASH_CONFIG_PATH: "/path/to/your/clash/config.yaml"
+
+# 接收配置后保存的路径（机器A使用）
+LOCAL_CONFIG_PATH: "/path/to/save/received/config.yaml"
+
+# 远程目标机器列表（机器B使用，留空则不自动推送）
+REMOTE_TARGETS: []
+# 示例：
+# REMOTE_TARGETS:
+#   - "http://192.168.1.100:22122"
+#   - "http://192.168.1.101:22122"

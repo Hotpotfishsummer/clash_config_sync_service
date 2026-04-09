@@ -1,0 +1,9 @@
+name: clash-config-sync-service
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.14
+  - flask>=3.0.0
+  - pyyaml>=6.0
+  - requests>=2.25.0
