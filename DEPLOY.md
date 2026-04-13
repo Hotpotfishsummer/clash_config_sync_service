@@ -169,8 +169,8 @@ WorkingDirectory=/path/to/clash_config_sync_service
 # 使用 conda 环境的 Python 绝对路径
 ExecStart=/home/user/miniconda3/envs/clash-config-sync-service/bin/python /path/to/clash_config_sync_service/run.py
 
-# 如果需要开机自动同步，添加 --sync 参数
-# ExecStart=/home/user/miniconda3/envs/clash-config-sync-service/bin/python /path/to/clash_config_sync_service/run.py --sync
+# 如果需要开机自动同步 + 监听文件变化，添加 --sync --watch 参数
+# ExecStart=/home/user/miniconda3/envs/clash-config-sync-service/bin/python /path/to/clash_config_sync_service/run.py --sync --watch
 
 Restart=on-failure
 RestartSec=10

@@ -4,6 +4,8 @@
 
 **✨ 新功能：机器间配置同步** - 有源配置的机器可以自动推送配置到其他运行此服务的机器。
 
+**✨ 自动监听文件变化** - 启用 `--watch` 后，检测到配置文件变化时自动推送，无需手动操作。
+
 ## 架构
 
 ```
@@ -16,6 +18,8 @@
 │              │                    │              │
 │  启动参数:    │                    │  订阅:        │
 │  --sync      │                    │  /subscribe  │
+│  --watch     │                    │              │
+│  (监听变化)   │                    │              │
 └─────────────┘                    └─────────────┘
 ```
 
@@ -52,6 +56,9 @@ python run.py
 
 # 自动同步模式（启动时推送配置到目标机器）
 python run.py --sync
+
+# 自动同步 + 监听文件变化（配置文件修改后自动推送）
+python run.py --sync --watch
 ```
 
 ## 配置说明
@@ -89,6 +96,9 @@ python run.py
 
 # 自动同步模式
 python run.py --sync
+
+# 自动同步 + 监听文件变化
+python run.py --sync --watch
 ```
 
 ### 手动推送配置
@@ -129,6 +139,7 @@ clash_config_sync_service/
 │   └── settings.yml          # 实际配置（需自行创建）
 ├── run.py               # 启动脚本
 ├── sync_client.py       # 配置推送客户端
+├── file_watcher.py      # 文件变化监听模块
 ├── environment.yml      # Conda 环境配置
 ├── DEPLOY.md           # 部署指南（macOS + Linux）
 └── README.md

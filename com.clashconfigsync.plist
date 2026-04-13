@@ -4,34 +4,22 @@
 <dict>
     <key>Label</key>
     <string>com.clashconfigsync</string>
-
     <key>ProgramArguments</key>
     <array>
-        <!-- 替换为你的 conda 路径 -->
-        <string>/opt/homebrew/Caskroom/miniconda/base/bin/conda</string>
-        <string>run</string>
-        <string>-n</string>
-        <string>clash-config-sync-service</string>
-        <string>python</string>
-        <!-- 替换为你的项目路径 -->
+        <string>/opt/homebrew/Caskroom/miniconda/base/envs/clash-config-sync-service/bin/python</string>
         <string>/Users/hotpotfish/Documents/code/clash_config_sync_service/run.py</string>
+        <string>--sync</string>
+        <string>--watch</string>
     </array>
-
     <key>WorkingDirectory</key>
-    <!-- 替换为你的项目目录 -->
     <string>/Users/hotpotfish/Documents/code/clash_config_sync_service</string>
-
     <key>RunAtLoad</key>
     <true/>
-
     <key>KeepAlive</key>
     <true/>
-
     <key>StandardOutPath</key>
-    <!-- 替换为你的日志路径 -->
     <string>/Users/hotpotfish/Documents/code/clash_config_sync_service/logs/service.log</string>
     <key>StandardErrorPath</key>
-    <!-- 替换为你的日志路径 -->
     <string>/Users/hotpotfish/Documents/code/clash_config_sync_service/logs/error.log</string>
 </dict>
 </plist>

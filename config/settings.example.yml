@@ -16,6 +16,7 @@ DEBUG: false
 #   - 设置 CLASH_CONFIG_PATH 为本地配置文件路径
 #   - 设置 REMOTE_TARGETS 为需要同步的目标机器列表
 #   - 启动时添加 --sync 参数自动推送
+#   - 添加 --watch 参数监听文件变化并自动推送
 #
 # 机器A - 目标机器（接收配置文件）
 #   - 设置 LOCAL_CONFIG_PATH 为接收后保存的路径
